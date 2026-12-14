@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111118">
+<title>KW HUB</title>
+<style>
+:root{
+--purple:#9B5CFF;
+--purple-light:#B78AFF;
+--bg:#111118;
+--card:#1A1A24;
+--line:#302640;
+--text:#FFFFFF;
+--muted:#B8B5C2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+header{height:100px;background:#15151E;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.logo{font-size:38px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}
+.logo span,.drawer-head span{color:var(--purple)}
+.menu-btn{position:absolute;right:24px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--purple);font-size:30px;cursor:pointer}
+.drawer{position:fixed;top:0;right:-300px;width:280px;height:100%;background:#181821;z-index:30;padding:22px 18px;box-shadow:-8px 0 28px #0008;transition:right .25s}
+.drawer.open{right:0}
+.shade{position:fixed;inset:0;background:#0009;z-index:20;display:none}
+.shade.show{display:block}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.drawer-head b{font-size:25px}
+.close{border:0;background:#30213F;color:var(--purple-light);font-size:25px;width:40px;height:40px;border-radius:9px;cursor:pointer}
+.nav{display:block;padding:14px;margin:9px 0;border:1px solid #353044;border-radius:12px;text-decoration:none;color:#fff;font-weight:bold}
+.nav:hover{border-color:var(--purple);color:var(--purple-light);background:#241B32}
+.intro{text-align:center;padding:25px 18px}
+.intro h1{font-size:clamp(25px,5vw,34px);margin:0 0 12px}
+.intro h1 span{color:var(--purple-light)}
+.intro p{font-size:18px;color:var(--muted);line-height:1.8;margin:0}
+.home-cards{width:min(760px,calc(100% - 36px));margin:18px auto 45px;display:grid;gap:25px}
+.home-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:45px 20px;text-align:center;box-shadow:0 8px 30px #0004}
+.home-card .ico{font-size:56px;color:var(--purple)}
+.home-card h2{font-size:28px}
+.home-card p{color:var(--muted);font-size:17px}
+.go{display:inline-block;border:1px solid var(--purple);color:#fff;background:#271B38;text-decoration:none;padding:12px 28px;border-radius:28px;font-weight:bold;transition:.2s}
+.go:hover{background:var(--purple);color:#fff;box-shadow:0 0 20px #9B5CFF66}
+.rights{font-size:11px;color:#858191;margin-top:19px}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#858191;font-size:12px}
+footer strong{color:var(--purple-light)}
+@media(max-width:480px){header{height:90px}.logo{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+<button class="menu-btn" id="openMenu" aria-label="فتح القائمة">☰</button>
+<a class="logo" href="index.html">KW<span> HUB</span></a>
+</header>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<b>KW<span> HUB</span></b>
+<button class="close" id="closeMenu" aria-label="إغلاق القائمة">×</button>
+</div>
+<a class="nav" href="index.html">الرئيسية</a>
+<a class="nav" href="pc.html?v=2">تطبيقات iOS</a>
+<a class="nav" href="https://discord.gg/u6gRgGWwt" target="_blank" rel="noopener noreferrer">سيرفر Discord ↗</a>
+<div class="rights">جميع الحقوق محفوظة © KW HUB</div>
+</aside>
+
+<div style="text-align:center;margin:25px auto;">
+  <img
+    src="https://cdn.discordapp.com/attachments/1579491570107940904/1580287040141000764/6534F9B2-494C-413A-82BD-395C380233F0.gif"
+    alt="KW HUB"
+    style="width:90%;max-width:500px;border-radius:15px;display:block;margin:auto;"
+  >
+</div>
+
+<section class="intro">
+<h1>مرحباً بك في موقع <span>KW HUB</span></h1>
+<p>اختر القسم الذي تريد تصفحه</p>
+</section>
+<section class="home-cards">
+<article class="home-card">
+<div class="ico">▣</div>
+<h2>تطبيقات iOS</h2>
+<p>هاك روبلوكس + قراند 5 و6 + روبلوكس القديمة</p>
+<a class="go" href="pc.html?v=2">انقر للدخول</a>
+<div class="rights">جميع الحقوق محفوظة © KW HUB</div>
+</article>
+</section>
+<footer>جميع الحقوق محفوظة © <strong>KW HUB</strong></footer>
+<script>
+const drawer=document.getElementById('drawer');
+const shade=document.getElementById('shade');
+function openMenu(){drawer.classList.add('open');shade.classList.add('show')}
+function closeMenu(){drawer.classList.remove('open');shade.classList.remove('show')}
+document.getElementById('openMenu').addEventListener('click',openMenu);
+document.getElementById('closeMenu').addEventListener('click',closeMenu);
+shade.addEventListener('click',closeMenu);
+document.querySelectorAll('.nav').forEach(a=>{
+a.addEventListener('click',()=>{if(a.getAttribute('href').includes('.html'))closeMenu()});
+});
+</script>
+</body>
+</html>
